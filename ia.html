@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>IA Academia</title>
+  <link rel="stylesheet" href="ia.css">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="icon" type="image/jpg" href="img/ia.jpg">
+
+</head>
+<body>
+ 
+  <a href="index.html" class="voltar-btn" style="position:absolute; top:20px; left:20px;">Voltar para Home</a>
+
+  <header>
+    <h1>IA de Academia</h1>
+    <p>Sua assistente inteligente para montar treinos personalizados</p>
+  </header>
+
+  <main>
+    
+    <section class="simulacao">
+      <h2>Simulação de Treino</h2>
+      <p>Digite seus dados para ver como seria seu treino:</p>
+      <form class="treino-form">
+        <label for="peso">Peso (kg):</label>
+        <input type="number" id="peso" name="peso" required>
+
+        <label for="altura">Altura (cm):</label>
+        <input type="number" id="altura" name="altura" required>
+
+        <label for="objetivo">Objetivo:</label>
+        <select id="objetivo" name="objetivo" required>
+          <option value="">Selecione</option>
+          <option value="massa">Ganhar massa</option>
+          <option value="definicao">Definir</option>
+          <option value="resistencia">Melhorar resistência</option>
+        </select>
+
+        <button type="submit">Gerar Treino</button>
+      </form>
+
+      <div id="resultado-treino"></div>
+    </section>
+
+    <section class="chat-ia">
+      <h2>Converse com a IA</h2>
+      <div class="chat-box">
+        <div class="mensagem bot">
+          <p><strong>IA:</strong> Olá! 😊 Depois de gerar seu treino, posso detalhar exercícios e alimentação para você.</p>
+        </div>
+      </div>
+      <form class="chat-input">
+        <input type="text" placeholder="Digite sua dúvida sobre treinos ou alimentação..." required>
+        <button type="submit">Enviar</button>
+      </form>
+    </section>
+  </main>
+
+  <footer>
+    <p>© 2025 IA Academia — Desenvolvido para fins educativos.</p>
+  </footer>
+
+  <script>
+    let treinoData = {};
+
+    document.querySelector('.treino-form').addEventListener('submit', function(e){
+      e.preventDefault();
+
+      const peso = parseFloat(document.querySelector('#peso').value);
+      const altura = parseFloat(document.querySelector('#altura').value);
+      const objetivo = document.querySelector('#objetivo').value;
+
+      let treino = "";
+      let alimentacao = "";
+
+      if(objetivo === "massa"){
+        treino = `Treino de força 4x/semana, 4 séries de 8-12 repetições, intensidade ajustada para ${peso}kg e ${altura}cm.`;
+        alimentacao = "Proteínas altas, carboidratos moderados, leve superávit calórico.";
+      } else if(objetivo === "definicao"){
+        treino = `Treino 3x/semana, 3 séries de 15 repetições, intervalos curtos, adaptado para ${peso}kg e ${altura}cm.`;
+        alimentacao = "Déficit calórico, proteínas moderadas, carboidratos controlados.";
+      } else if(objetivo === "resistencia"){
+        treino = `Circuitos funcionais, 3-5 exercícios por sessão, descanso mínimo, adaptado para ${peso}kg e ${altura}cm.`;
+        alimentacao = "Equilibrada, carboidratos para energia, proteínas suficientes.";
+      }
+
+      treinoData = {peso, altura, objetivo, treino, alimentacao};
+
+      document.querySelector('#resultado-treino').innerHTML = `
+        <p><strong>Treino sugerido:</strong> ${treino}</p>
+        <p><strong>Alimentação sugerida:</strong> ${alimentacao}</p>
+      `;
+    });
+
+    document.querySelector('.chat-input').addEventListener('submit', function(e){
+      e.preventDefault();
+      const input = this.querySelector('input');
+      const pergunta = input.value.trim();
+      if(pergunta === "") return;
+
+      const chatBox = document.querySelector('.chat-box');
+      chatBox.innerHTML += `
+        <div class="mensagem user">
+          <p><strong>Você:</strong> ${pergunta}</p>
+        </div>
+      `;
+      input.value = "";
+
+      setTimeout(() => {
+        let resposta = "Por favor, gere seu treino primeiro no formulário acima.";
+
+        if(treinoData.treino){
+          resposta = `
+          Com base no seu objetivo (${treinoData.objetivo}) e dados (peso: ${treinoData.peso}kg, altura: ${treinoData.altura}cm):
+          - Treino detalhado: ${treinoData.treino}
+          - Alimentação sugerida: ${treinoData.alimentacao}
+          Para exercícios específicos, combine exercícios compostos (supino, agachamento, levantamento) com exercícios isolados, ajustando séries e repetições conforme seu progresso.
+          `;
+        }
+
+        chatBox.innerHTML += `
+          <div class="mensagem bot">
+            <p><strong>IA:</strong> ${resposta}</p>
+          </div>
+        `;
+        chatBox.scrollTop = chatBox.scrollHeight;
+      }, 800);
+    });
+  </script>
+</body>
+</html>
+
+
+

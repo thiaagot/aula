@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Login</title>
+  <link rel="stylesheet" href="login.css" />
+</head>
+<body>
+  <a href="index.html" class="home-button">Volte Para Home</a>
+
+  <div class="login-container">
+    <h2>Login</h2>
+
+    <p class="cadastro-link">
+      Caso não esteja logado, <a href="cadastro.html">clique aqui para fazer o cadastro</a>.
+    </p>
+
+    <form action="conteudo.html" method="POST" autocomplete="on">
+      <label for="login">Email ou Celular:</label>
+      <input
+        type="text"
+        id="login"
+        name="login"
+        required
+        pattern="^([a-zA-Z0-9_.+-]+@[a-zA-Z0-9-]+\.[a-zA-Z0-9-.]+|\d{11})$"
+        title="Digite um email válido ou número de celular com 11 dígitos (somente números)"
+      />
+
+      <label for="senha">Senha:</label>
+      <input type="password" id="senha" name="senha" required />
+
+      <button type="submit">Entrar</button>
+    </form>
+  </div>
+</body>
+</html>
